@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Verse — Movie Reviews. Our Verse.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:            #0a0a0c;
+    --bg-panel:      #131315;
+    --bg-panel-2:    #1b1a1c;
+    --red:           #c41e2a;
+    --red-bright:    #e8342f;
+    --bone:          #f2ede2;
+    --grey:          #8d8a89;
+    --grey-dim:      #4c4a4a;
+    --film-black:    #050506;
+
+    --display: 'Bebas Neue', sans-serif;
+    --body:    'Archivo', sans-serif;
+    --mono:    'Space Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--bone);
+    font-family:var(--body);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  ::selection{ background:var(--red); color:var(--bone); }
+
+  :focus-visible{ outline:2px solid var(--red-bright); outline-offset:3px; }
+
+  .wrap{ max-width:1240px; margin:0 auto; padding:0 32px; }
+
+  /* ---------- film perforation strip ---------- */
+  .sprockets{
+    height:14px;
+    background:
+      radial-gradient(circle at 10px 7px, var(--bg) 4px, transparent 4.5px) repeat-x,
+      var(--film-black);
+    background-size: 26px 14px;
+    border-top:1px solid #000;
+    border-bottom:1px solid #000;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(8,8,9,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px;
+    max-width:1240px; margin:0 auto;
+  }
+  .brand{
+    font-family:var(--display);
+    font-size:26px; letter-spacing:1px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .verse{ color:var(--red-bright); }
+  .nav-links{ display:flex; gap:36px; list-style:none; }
+  .nav-links a{
+    font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--grey); font-weight:600;
+    transition:color .2s;
+    position:relative;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; bottom:-6px; width:0; height:2px;
+    background:var(--red-bright); transition:width .25s;
+  }
+  .nav-links a:hover{ color:var(--bone); }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-cta{
+    border:1px solid var(--red); color:var(--bone);
+    padding:9px 18px; font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
+    font-weight:700; transition:all .2s;
+  }
+  .nav-cta:hover{ background:var(--red); }
+  .menu-btn{ display:none; background:none; border:0; color:var(--bone); font-size:24px; cursor:pointer; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:140px 24px 80px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(196,30,42,0.16), transparent 55%),
+      linear-gradient(180deg, #08080a 0%, #0a0a0c 100%);
+    overflow:hidden;
+  }
+  .hero::before{
+    /* film grain texture */
+    content:'';
+    position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events:none;
+  }
+  .spotlight{
+    position:absolute; top:-20%; left:50%; width:900px; height:900px;
+    transform:translateX(-50%);
+    background:conic-gradient(from 200deg at 50% 0%, transparent 0deg, rgba(232,52,47,0.10) 18deg, transparent 40deg);
+    animation:sweep 9s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes sweep{
+    0%,100%{ transform:translateX(-58%) rotate(-6deg); }
+    50%{ transform:translateX(-42%) rotate(6deg); }
+  }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; letter-spacing:4px; color:var(--red-bright);
+    text-transform:uppercase; margin-bottom:22px;
+    display:flex; align-items:center; gap:12px; justify-content:center;
+  }
+  .eyebrow::before, .eyebrow::after{ content:''; width:30px; height:1px; background:var(--grey-dim); }
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(64px, 13vw, 148px);
+    line-height:0.88;
+    letter-spacing:2px;
+    color:var(--bone);
+    text-shadow: 0 0 40px rgba(196,30,42,0.35);
+  }
+  .hero h1 span{ color:var(--red-bright); display:block; }
+  .hero p.sub{
+    margin-top:26px;
+    font-size:clamp(15px,2vw,19px);
+    color:var(--grey);
+    max-width:520px;
+    font-weight:500;
+  }
+  .hero-ctas{ margin-top:40px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .btn{
+    font-family:var(--body); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    padding:16px 30px; border:1px solid transparent; cursor:pointer; transition:all .2s;
+  }
+  .btn-primary{ background:var(--red); color:var(--bone); }
+  .btn-primary:hover{ background:var(--red-bright); transform:translateY(-2px); }
+  .btn-ghost{ border-color:rgba(255,255,255,0.25); color:var(--bone); }
+  .btn-ghost:hover{ border-color:var(--bone); background:rgba(255,255,255,0.05); }
+
+  .scroll-cue{
+    position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+    font-family:var(--mono); font-size:11px; letter-spacing:3px; color:var(--grey-dim);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:34px; background:linear-gradient(var(--red-bright), transparent);
+    animation:drop 1.8s ease-in-out infinite;
+  }
+  @keyframes drop{ 0%{ opacity:0; } 30%{ opacity:1; } 100%{ opacity:0; transform:translateY(10px); } }
+
+  /* ---------- section shell ---------- */
+  section{ padding:100px 0; position:relative; }
+  .section-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:24px;
+    margin-bottom:48px; flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--display); font-size:clamp(36px,5vw,56px); letter-spacing:1px;
+  }
+  .section-head .tag{
+    font-family:var(--mono); font-size:12px; color:var(--red-bright); letter-spacing:2px;
+    text-transform:uppercase;
+  }
+  .section-head p{ color:var(--grey); font-size:14px; max-width:320px; }
+
+  /* ---------- review cards ---------- */
+  .reel-row{
+    display:flex; gap:22px; overflow-x:auto; padding-bottom:20px; scroll-snap-type:x mandatory;
+    scrollbar-width:thin; scrollbar-color:var(--red) var(--bg-panel);
+  }
+  .reel-row::-webkit-scrollbar{ height:6px; }
+  .reel-row::-webkit-scrollbar-thumb{ background:var(--red); }
+  .card{
+    scroll-snap-align:start;
+    flex:0 0 260px;
+    background:var(--bg-panel);
+    border:1px solid rgba(255,255,255,0.06);
+    transition:transform .25s, border-color .25s;
+    cursor:pointer;
+  }
+  .card:hover{ transform:translateY(-6px); border-color:var(--red); }
+  .poster{
+    height:340px; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:16px;
+  }
+  .poster::before{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(160deg, var(--poster-a,#3a0f13), var(--poster-b,#0d0d0f) 75%);
+  }
+  .poster::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(0,0,0,0.85), transparent 55%);
+  }
+  .poster .rank{
+    position:relative; z-index:1;
+    font-family:var(--display); font-size:48px; color:rgba(255,255,255,0.18);
+  }
+  .card-body{ padding:18px; }
+  .card-body .genre{
+    font-family:var(--mono); font-size:10px; letter-spacing:1.5px; color:var(--red-bright);
+    text-transform:uppercase;
+  }
+  .card-body h3{
+    font-family:var(--display); font-size:24px; letter-spacing:0.5px; margin:6px 0 8px;
+  }
+  .stars{ font-size:13px; color:var(--red-bright); letter-spacing:2px; margin-bottom:10px; }
+  .stars .dim{ color:var(--grey-dim); }
+  .card-body p{ font-size:13px; color:var(--grey); line-height:1.5; margin-bottom:14px; }
+  .read-more{
+    font-size:11px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--bone); border-bottom:1px solid var(--red);
+  }
+
+  /* ---------- top rated ranked list ---------- */
+  .ranked-list{ display:flex; flex-direction:column; }
+  .ranked-item{
+    display:grid; grid-template-columns:80px 1fr auto; align-items:center; gap:24px;
+    padding:24px 0; border-bottom:1px solid rgba(255,255,255,0.07);
+    transition:padding-left .2s;
+  }
+  .ranked-item:hover{ padding-left:12px; border-color:var(--red); }
+  .ranked-item .num{
+    font-family:var(--display); font-size:44px; color:var(--grey-dim);
+  }
+  .ranked-item:hover .num{ color:var(--red-bright); }
+  .ranked-item .info h4{ font-family:var(--display); font-size:26px; letter-spacing:0.5px; }
+  .ranked-item .info span{ font-size:12px; color:var(--grey); font-family:var(--mono); }
+  .ranked-item .score{
+    font-family:var(--mono); font-size:22px; color:var(--red-bright); font-weight:700;
+    display:flex; align-items:baseline; gap:4px;
+  }
+  .ranked-item .score small{ font-size:12px; color:var(--grey); }
+
+  /* ---------- trailers ---------- */
+  .trailer-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:22px;
+  }
+  .trailer-card{
+    position:relative; aspect-ratio:16/10; overflow:hidden;
+    background:linear-gradient(160deg,#241012,#0c0c0d);
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid rgba(255,255,255,0.06);
+    cursor:pointer;
+  }
+  .play-btn{
+    width:56px; height:56px; border-radius:50%;
+    border:2px solid var(--bone); display:flex; align-items:center; justify-content:center;
+    transition:all .25s;
+  }
+  .play-btn::after{
+    content:''; border-left:14px solid var(--bone); border-top:9px solid transparent; border-bottom:9px solid transparent;
+    margin-left:4px;
+  }
+  .trailer-card:hover .play-btn{ background:var(--red); border-color:var(--red); transform:scale(1.1); }
+  .trailer-frame{ width:100%; height:100%; border:0; }
+  .trailer-label{
+    position:absolute; bottom:0; left:0; right:0; padding:16px;
+    background:linear-gradient(0deg, rgba(0,0,0,0.9), transparent);
+    font-family:var(--display); font-size:20px; letter-spacing:0.5px;
+  }
+
+  /* ---------- submit CTA ---------- */
+  .submit-band{
+    background:var(--bg-panel-2);
+    border-top:1px solid rgba(255,255,255,0.06);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+    text-align:center;
+  }
+  .submit-band .wrap{ padding:90px 32px; }
+  .submit-band h2{
+    font-family:var(--display); font-size:clamp(34px,6vw,64px); margin-bottom:16px;
+  }
+  .submit-band h2 span{ color:var(--red-bright); }
+  .submit-band p{ color:var(--grey); max-width:480px; margin:0 auto 32px; font-size:15px; }
+
+  /* ---------- footer ---------- */
+  footer{ padding:60px 0 40px; }
+  .footer-top{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap;
+    margin-bottom:40px;
+  }
+  footer .brand{ margin-bottom:10px; }
+  footer .tagline{ font-size:13px; color:var(--grey); max-width:260px; }
+  .footer-links{ display:flex; gap:56px; flex-wrap:wrap; }
+  .footer-links h5{
+    font-family:var(--mono); font-size:11px; letter-spacing:2px; color:var(--red-bright);
+    text-transform:uppercase; margin-bottom:14px;
+  }
+  .footer-links ul{ list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .footer-links a{ font-size:13px; color:var(--grey); transition:color .2s; }
+  .footer-links a:hover{ color:var(--bone); }
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-family:var(--mono); font-size:11px; color:var(--grey-dim); letter-spacing:0.5px;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  @media (max-width:820px){
+    .nav-links, .nav-cta{ display:none; }
+    .menu-btn{ display:block; }
+    .trailer-grid{ grid-template-columns:1fr; }
+    .ranked-item{ grid-template-columns:50px 1fr auto; gap:14px; }
+  }
+  /* ---------- detail page ---------- */
+  #detail-view{ padding-top:160px; }
+  .detail-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:48px;
+    margin-bottom:70px;
+  }
+  .detail-gallery .main-image{
+    width:100%; aspect-ratio:16/9; background:linear-gradient(160deg,#241012,#0c0c0d);
+    overflow:hidden; margin-bottom:12px; position:relative;
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  .detail-gallery .main-image img, .detail-gallery .main-image iframe{
+    width:100%; height:100%; object-fit:cover; border:0;
+  }
+  .detail-thumbs{ display:flex; gap:10px; overflow-x:auto; }
+  .detail-thumbs img{
+    width:80px; height:56px; object-fit:cover; cursor:pointer; flex:0 0 auto;
+    border:1px solid rgba(255,255,255,0.1); opacity:0.55; transition:opacity .2s, border-color .2s;
+  }
+  .detail-thumbs img:hover, .detail-thumbs img.active{ opacity:1; border-color:var(--red-bright); }
+  .detail-info .genre{ font-family:var(--mono); font-size:12px; color:var(--red-bright); letter-spacing:1.5px; text-transform:uppercase; }
+  .detail-info h1{ font-family:var(--display); font-size:clamp(38px,6vw,60px); letter-spacing:0.5px; margin:8px 0 14px; line-height:1; }
+  .detail-stars{ font-size:18px; color:var(--red-bright); margin-bottom:16px; }
+  .detail-stars .dim{ color:var(--grey-dim); }
+  .detail-meta{ display:flex; gap:22px; margin-bottom:22px; font-family:var(--mono); font-size:12px; color:var(--grey); }
+  .detail-body p{ color:var(--grey); line-height:1.7; font-size:15px; margin-bottom:26px; }
+  .like-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    border:1px solid var(--red); background:none; color:var(--bone);
+    padding:13px 24px; font-family:var(--body); font-weight:700; font-size:13px;
+    letter-spacing:1px; text-transform:uppercase; cursor:pointer; transition:all .2s;
+  }
+  .like-btn:hover{ background:rgba(196,30,42,0.15); }
+  .like-btn.liked{ background:var(--red-bright); border-color:var(--red-bright); }
+
+  .related-grid{ display:flex; gap:22px; overflow-x:auto; padding-bottom:10px; margin-top:24px; }
+
+  .comments-section{ margin-top:20px; border-top:1px solid rgba(255,255,255,0.08); padding-top:44px; }
+  .comments-section h3{ font-family:var(--display); font-size:30px; margin-bottom:22px; letter-spacing:0.5px; }
+  .comment-form{ display:flex; flex-direction:column; gap:10px; margin-bottom:34px; max-width:480px; }
+  .comment-form input, .comment-form textarea{
+    background:var(--bg-panel); border:1px solid rgba(255,255,255,0.12); color:var(--bone);
+    padding:12px 14px; font-family:var(--body); font-size:14px;
+  }
+  .comment-form textarea{ min-height:70px; resize:vertical; }
+  .comment-item{ padding:16px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+  .comment-item .c-name{ font-weight:700; font-size:13px; color:var(--bone); margin-right:10px; }
+  .comment-item .c-date{ font-size:11px; color:var(--grey-dim); font-family:var(--mono); }
+  .comment-item p{ margin-top:6px; font-size:14px; color:var(--grey); line-height:1.5; }
+
+  @media (max-width:820px){
+    .detail-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- admin ---------- */
+  .admin-link{
+    background:none; border:0; color:var(--grey-dim); font-family:var(--mono);
+    font-size:11px; letter-spacing:0.5px; cursor:pointer; text-decoration:underline;
+  }
+  .admin-link:hover{ color:var(--grey); }
+  .admin-overlay{
+    position:fixed; inset:0; z-index:1000;
+    background:rgba(5,5,6,0.88); backdrop-filter:blur(6px);
+    display:flex; align-items:flex-start; justify-content:center;
+    padding:60px 20px; overflow-y:auto;
+  }
+  .admin-overlay[hidden]{ display:none; }
+  .admin-panel{
+    position:relative; width:100%; max-width:460px;
+    background:var(--bg-panel); border:1px solid rgba(255,255,255,0.1);
+    padding:36px 30px; margin-bottom:60px;
+  }
+  .admin-panel h3{ font-family:var(--display); font-size:26px; margin-bottom:6px; }
+  .admin-note{ font-size:13px; color:var(--grey); margin-bottom:20px; }
+  .admin-close{
+    position:absolute; top:16px; right:16px; background:none; border:0;
+    color:var(--grey); font-size:18px; cursor:pointer;
+  }
+  .admin-close:hover{ color:var(--bone); }
+  #admin-password, .admin-form input, .admin-form textarea{
+    width:100%; background:var(--bg); border:1px solid rgba(255,255,255,0.12);
+    color:var(--bone); padding:12px 14px; font-family:var(--body); font-size:14px;
+    margin-bottom:10px;
+  }
+  .admin-form textarea{ min-height:70px; resize:vertical; }
+  #admin-password:focus, .admin-form input:focus, .admin-form textarea:focus{ border-color:var(--red-bright); }
+  .admin-error{ color:var(--red-bright); font-size:13px; margin-top:10px; }
+  .admin-list{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+  .admin-list-item{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:var(--bg); border:1px solid rgba(255,255,255,0.08);
+    padding:10px 12px; font-size:13px;
+  }
+  .admin-list-item button{
+    background:none; border:0; color:var(--red-bright); cursor:pointer; font-size:12px;
+    font-weight:700; letter-spacing:0.5px;
+  }
+  .admin-list-item .actions{ display:flex; gap:14px; flex:0 0 auto; }
+  .approve-btn{ color:#4caf82 !important; }
+  .admin-empty{ font-size:13px; color:var(--grey-dim); }
+
+  @media (prefers-reduced-motion: reduce){
+    .spotlight, .scroll-cue::after{ animation:none; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">MOVIE <span class="verse">VERSE</span></div>
+    <ul class="nav-links">
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#top-rated">Ratings</a></li>
+      <li><a href="#trailers">Trailers</a></li>
+      <li><a href="#submit">Submit</a></li>
+    </ul>
+    <a href="#submit" class="nav-cta">Submit a Review</a>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<main id="main-view">
+<div class="sprockets"></div>
+
+<section class="hero">
+  <div class="spotlight"></div>
+  <p class="eyebrow">Every film has a story</p>
+  <h1>MOVIE<span>VERSE</span></h1>
+  <p class="sub">Honest reviews, sharp ratings, and the trailers worth your time — one verse, every film.</p>
+  <div class="hero-ctas">
+    <a href="#reviews" class="btn btn-primary">Latest Reviews</a>
+    <a href="#submit" class="btn btn-ghost">Submit Your Review</a>
+  </div>
+  <div class="scroll-cue">SCROLL</div>
+</section>
+
+<div class="sprockets"></div>
+
+<section id="reviews">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div>
+        <p class="tag">Now Reviewing</p>
+        <h2>Fresh Off the Reel</h2>
+      </div>
+      <p>New reviews added every week — rated, ranked, and written straight.</p>
+    </div>
+    <div class="reel-row" id="reel-row">
+      <!-- Review cards render here from saved data. Seed cards show until you add your own. -->
+    </div>
+  </div>
+</section>
+
+<section id="top-rated" style="background:var(--bg-panel);">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div>
+        <p class="tag">This Month</p>
+        <h2>Top Rated</h2>
+      </div>
+      <p>Ranked by our verdict — updated the first of every month.</p>
+    </div>
+    <div class="ranked-list">
+      <div class="ranked-item">
+        <span class="num">01</span>
+        <div class="info"><h4>Redline City</h4><span>Action · 118 min</span></div>
+        <div class="score">9.4 <small>/ 10</small></div>
+      </div>
+      <div class="ranked-item">
+        <span class="num">02</span>
+        <div class="info"><h4>Signal Lost</h4><span>Sci-Fi · 104 min</span></div>
+        <div class="score">8.9 <small>/ 10</small></div>
+      </div>
+      <div class="ranked-item">
+        <span class="num">03</span>
+        <div class="info"><h4>The Quiet Hour</h4><span>Mystery · 96 min</span></div>
+        <div class="score">8.5 <small>/ 10</small></div>
+      </div>
+      <div class="ranked-item">
+        <span class="num">04</span>
+        <div class="info"><h4>Low Tide</h4><span>Drama · 121 min</span></div>
+        <div class="score">7.8 <small>/ 10</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trailers">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <div>
+        <p class="tag">Watch</p>
+        <h2>Trailers &amp; News</h2>
+      </div>
+      <p>The clips worth clicking, curated weekly.</p>
+    </div>
+    <div class="trailer-grid" id="trailer-grid">
+      <!-- Trailer cards render here from saved data. Seed cards show until you add your own. -->
+    </div>
+  </div>
+</section>
+
+<div class="sprockets"></div>
+
+<section class="submit-band" id="submit">
+  <div class="wrap reveal">
+    <h2>Got a take? <span>Submit it.</span></h2>
+    <p>Send your own review — written or on video — and join the Verse. We read every submission before it goes live.</p>
+    <button id="submit-open" class="btn btn-primary">Submit Your Review</button>
+  </div>
+</section>
+
+<div class="sprockets"></div>
+</main>
+
+<section id="detail-view" hidden>
+  <div class="wrap reveal in">
+    <button id="detail-back" class="btn btn-ghost" style="margin-bottom:32px;">← Back</button>
+    <div id="detail-content"></div>
+  </div>
+</section>
+
+<div class="sprockets"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="brand">MOVIE <span class="verse">VERSE</span></div>
+        <p class="tagline">Movie reviews. Our verse. Honest takes on every film that matters.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#top-rated">Ratings</a></li>
+            <li><a href="#trailers">Trailers</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Community</h5>
+          <ul>
+            <li><a href="#submit">Submit a Review</a></li>
+            <li><a href="#">Guidelines</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MOVIE VERSE</span>
+      <span>REVIEWS &amp; ANALYSIS ONLY — NO FULL-LENGTH FILM STREAMING</span>
+      <button id="admin-open" class="admin-link">Admin</button>
+    </div>
+  </div>
+</footer>
+
+<div id="admin-overlay" class="admin-overlay" hidden>
+  <div class="admin-panel">
+    <button id="admin-close" class="admin-close" aria-label="Close">✕</button>
+
+    <div id="admin-login">
+      <p class="tag">Restricted</p>
+      <h3>Admin Login</h3>
+      <p class="admin-note">Enter the site password to add reviews and trailers.</p>
+      <input id="admin-password" type="password" placeholder="Password" autocomplete="off">
+      <button id="admin-login-btn" class="btn btn-primary" style="width:100%;margin-top:12px;">Log In</button>
+      <p id="admin-error" class="admin-error" hidden>Wrong password. Try again.</p>
+    </div>
+
+    <div id="admin-dashboard" hidden>
+      <p class="tag">Add Content</p>
+      <h3>New Review</h3>
+      <div class="admin-form">
+        <input id="f-title" type="text" placeholder="Movie title">
+        <input id="f-genre" type="text" placeholder="Genre (e.g. Action, Drama)">
+        <input id="f-rating" type="number" min="0" max="5" step="0.1" placeholder="Rating out of 5 (e.g. 4.2)">
+        <input id="f-youtube" type="text" placeholder="YouTube link or video ID (paste the full link, it's fine)">
+        <input id="f-images" type="text" placeholder="Image URLs, comma separated (optional)">
+        <textarea id="f-blurb" placeholder="One or two lines about the movie"></textarea>
+        <button id="add-review-btn" class="btn btn-primary" style="width:100%;">Add Review</button>
+      </div>
+
+      <h3 style="margin-top:32px;">New Trailer</h3>
+      <div class="admin-form">
+        <input id="t-label" type="text" placeholder="Trailer label (e.g. Movie Name — Trailer)">
+        <input id="t-youtube" type="text" placeholder="YouTube link or video ID">
+        <button id="add-trailer-btn" class="btn btn-primary" style="width:100%;">Add Trailer</button>
+      </div>
+
+      <h3 style="margin-top:32px;">Manage Reviews</h3>
+      <div id="admin-review-list" class="admin-list"></div>
+
+      <h3 style="margin-top:24px;">Manage Trailers</h3>
+      <div id="admin-trailer-list" class="admin-list"></div>
+
+      <h3 style="margin-top:32px;">Pending Submissions</h3>
+      <div id="admin-pending-list" class="admin-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="submit-overlay" class="admin-overlay" hidden>
+  <div class="admin-panel">
+    <button id="submit-close" class="admin-close" aria-label="Close">✕</button>
+    <p class="tag">Community</p>
+    <h3>Submit Your Review</h3>
+    <p class="admin-note">Send in your take — we'll check it before it goes live.</p>
+    <div class="admin-form">
+      <input id="s-name" type="text" placeholder="Your name">
+      <input id="s-title" type="text" placeholder="Movie title">
+      <input id="s-genre" type="text" placeholder="Genre (e.g. Action, Drama)">
+      <input id="s-youtube" type="text" placeholder="YouTube link (optional)">
+      <input id="s-image" type="text" placeholder="Image URL (optional)">
+      <textarea id="s-blurb" placeholder="Your review"></textarea>
+      <button id="submit-review-btn" class="btn btn-primary" style="width:100%;">Send for Review</button>
+    </div>
+    <p id="submit-success" class="admin-note" hidden style="color:var(--red-bright);margin-top:14px;">Thanks! Your review was sent — we'll take a look before it goes live.</p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+  /* ============================================================
+     STEP 1: Paste your own Firebase config here (from Firebase
+     Console → Project Settings → General → Your apps → Web app).
+     Instructions are in the chat message below this file.
+  ============================================================ */
+  const firebaseConfig = {
+    apiKey: "AIzaSyDdl7Y9sVCE1sFc0-OttpDvMF2DVaN7qos",
+    authDomain: "movieverse-gtc.firebaseapp.com",
+    projectId: "movieverse-gtc",
+    storageBucket: "movieverse-gtc.firebasestorage.app",
+    messagingSenderId: "607517545334",
+    appId: "1:607517545334:web:012d946d5e0bc969a96057"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+</script>
+<script>
+  /* ============================================================
+     Change this to your own password. Note: this is a simple
+     client-side check, not real security — anyone who views the
+     page source can find it. Fine for a small personal site,
+     not for protecting anything sensitive.
+  ============================================================ */
+  const ADMIN_PASSWORD = "movieverse2026";
+
+  const SEED_REVIEWS = [
+    { id:"seed-1", title:"Signal Lost", genre:"Sci-Fi / Thriller", rating:4.2, youtube:"", images:[], blurb:"A slow-burn descent that trusts silence more than spectacle — and earns it.", views:0, likes:0, comments:[] },
+    { id:"seed-2", title:"Low Tide", genre:"Drama", rating:3.6, youtube:"", images:[], blurb:"Strong performances anchor a script that occasionally drifts.", views:0, likes:0, comments:[] },
+    { id:"seed-3", title:"Redline City", genre:"Action", rating:4.8, youtube:"", images:[], blurb:"Relentless, precise, and confident in exactly what it wants to be.", views:0, likes:0, comments:[] },
+    { id:"seed-4", title:"The Quiet Hour", genre:"Mystery", rating:4.0, youtube:"", images:[], blurb:"A patient puzzle box that rewards viewers who lean in.", views:0, likes:0, comments:[] }
+  ];
+  const SEED_TRAILERS = [
+    { label:"Redline City — Trailer 2", youtube:"" },
+    { label:"Signal Lost — First Look", youtube:"" },
+    { label:"Behind the Verse — Ep. 4", youtube:"" }
+  ];
+
+  function genId(){ return 'r_' + Date.now() + '_' + Math.random().toString(36).slice(2,8); }
+
+  let reviews = [];
+  let trailers = [];
+  let pending = [];
+  let loggedIn = false;
+
+  function extractYouTubeId(input){
+    if(!input) return '';
+    input = input.trim();
+    // Already a plain ID (11 chars, no slashes or dots)
+    if(/^[A-Za-z0-9_-]{11}$/.test(input)) return input;
+    const patterns = [
+      /youtu\.be\/([A-Za-z0-9_-]{11})/,
+      /[?&]v=([A-Za-z0-9_-]{11})/,
+      /embed\/([A-Za-z0-9_-]{11})/,
+      /shorts\/([A-Za-z0-9_-]{11})/
+    ];
+    for(const p of patterns){
+      const m = input.match(p);
+      if(m) return m[1];
+    }
+    return input; // fallback: use as-is
+  }
+
+  function starsHTML(rating){
+    const full = Math.round(rating);
+    let out = '';
+    for(let i=0;i<5;i++){ out += i < full ? '★' : '<span class="dim">★</span>'; }
+    return out + ' ' + rating.toFixed(1);
+  }
+
+  function reviewCardHTML(r, i){
+    const thumb = (r.images && r.images[0]) ? r.images[0] : (r.youtube ? `https://img.youtube.com/vi/${r.youtube}/hqdefault.jpg` : '');
+    const poster = thumb
+      ? `<img src="${thumb}" alt="${r.title}" style="width:100%;height:100%;object-fit:cover;position:relative;z-index:0;">`
+      : '';
+    return `
+      <article class="card" onclick="showDetail('${r.id}')">
+        <div class="poster" style="--poster-a:#3a0f13;--poster-b:#100b0c">
+          ${poster}
+          <span class="rank" style="position:relative;z-index:1;">${String(i+1).padStart(2,'0')}</span>
+        </div>
+        <div class="card-body">
+          <p class="genre">${r.genre}</p>
+          <h3>${r.title}</h3>
+          <div class="stars">${starsHTML(Number(r.rating))}</div>
+          <p>${r.blurb}</p>
+          <span class="read-more">View Review →</span>
+        </div>
+      </article>`;
+  }
+
+  function trailerCardHTML(t){
+    if(t.youtube){
+      return `<div class="trailer-card"><iframe class="trailer-frame" src="https://www.youtube.com/embed/${t.youtube}" title="${t.label}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+    }
+    return `<div class="trailer-card"><div class="play-btn"></div><div class="trailer-label">${t.label}</div></div>`;
+  }
+
+  function renderPublic(){
+    document.getElementById('reel-row').innerHTML = reviews.map(reviewCardHTML).join('');
+    document.getElementById('trailer-grid').innerHTML = trailers.map(trailerCardHTML).join('');
+  }
+
+  function renderAdminLists(){
+    const rList = document.getElementById('admin-review-list');
+    const tList = document.getElementById('admin-trailer-list');
+    const pList = document.getElementById('admin-pending-list');
+    rList.innerHTML = reviews.length ? reviews.map((r,i)=>`
+      <div class="admin-list-item"><span>${r.title}</span><button data-i="${i}" class="del-review">Remove</button></div>
+    `).join('') : '<p class="admin-empty">No reviews yet.</p>';
+    tList.innerHTML = trailers.length ? trailers.map((t,i)=>`
+      <div class="admin-list-item"><span>${t.label}</span><button data-i="${i}" class="del-trailer">Remove</button></div>
+    `).join('') : '<p class="admin-empty">No trailers yet.</p>';
+    pList.innerHTML = pending.length ? pending.map((p,i)=>`
+      <div class="admin-list-item">
+        <span>${p.title} <span style="color:var(--grey-dim)">— by ${p.name || 'Anonymous'}</span></span>
+        <span class="actions">
+          <button data-i="${i}" class="approve-btn">Approve</button>
+          <button data-i="${i}" class="del-pending">Reject</button>
+        </span>
+      </div>
+    `).join('') : '<p class="admin-empty">No pending submissions.</p>';
+
+    rList.querySelectorAll('.del-review').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        reviews.splice(Number(btn.dataset.i), 1);
+        await saveReviews();
+        renderPublic(); renderAdminLists();
+      });
+    });
+    tList.querySelectorAll('.del-trailer').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        trailers.splice(Number(btn.dataset.i), 1);
+        await saveTrailers();
+        renderPublic(); renderAdminLists();
+      });
+    });
+    pList.querySelectorAll('.approve-btn').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const p = pending[Number(btn.dataset.i)];
+        reviews.unshift({
+          id: genId(), title:p.title, genre:p.genre || 'Uncategorized',
+          rating:p.rating || 0, youtube:p.youtube || '',
+          images:p.image ? [p.image] : [], blurb:p.blurb || '',
+          views:0, likes:0, comments:[]
+        });
+        pending.splice(Number(btn.dataset.i), 1);
+        await saveReviews(); await savePending();
+        renderPublic(); renderAdminLists();
+      });
+    });
+    pList.querySelectorAll('.del-pending').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        pending.splice(Number(btn.dataset.i), 1);
+        await savePending();
+        renderAdminLists();
+      });
+    });
+  }
+
+  async function saveReviews(){
+    try{ await db.collection('site').doc('reviews').set({ list: reviews }); }
+    catch(e){ console.error('Could not save reviews', e); alert('Could not save — check your Firebase setup.'); }
+  }
+  async function saveTrailers(){
+    try{ await db.collection('site').doc('trailers').set({ list: trailers }); }
+    catch(e){ console.error('Could not save trailers', e); alert('Could not save — check your Firebase setup.'); }
+  }
+  async function savePending(){
+    try{ await db.collection('site').doc('pending').set({ list: pending }); }
+    catch(e){ console.error('Could not save pending', e); alert('Could not save — check your Firebase setup.'); }
+  }
+
+  async function loadData(){
+    try{
+      const doc = await db.collection('site').doc('reviews').get();
+      reviews = doc.exists ? doc.data().list : SEED_REVIEWS;
+    }catch(e){ console.error('Could not load reviews', e); reviews = SEED_REVIEWS; }
+    try{
+      const doc = await db.collection('site').doc('trailers').get();
+      trailers = doc.exists ? doc.data().list : SEED_TRAILERS;
+    }catch(e){ console.error('Could not load trailers', e); trailers = SEED_TRAILERS; }
+    try{
+      const doc = await db.collection('site').doc('pending').get();
+      pending = doc.exists ? doc.data().list : [];
+    }catch(e){ console.error('Could not load pending', e); pending = []; }
+    renderPublic();
+  }
+
+  loadData().then(checkInitialHash);
+
+  /* ---- reveal-on-scroll ---- */
+  const items = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:0.15 });
+  items.forEach(el=>io.observe(el));
+
+  /* ---- admin panel ---- */
+  const overlay = document.getElementById('admin-overlay');
+  document.getElementById('admin-open').addEventListener('click', ()=>{
+    overlay.hidden = false;
+    if(loggedIn) renderAdminLists();
+  });
+  document.getElementById('admin-close').addEventListener('click', ()=> overlay.hidden = true);
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.hidden = true; });
+
+  document.getElementById('admin-login-btn').addEventListener('click', ()=>{
+    const val = document.getElementById('admin-password').value;
+    if(val === ADMIN_PASSWORD){
+      loggedIn = true;
+      document.getElementById('admin-login').hidden = true;
+      document.getElementById('admin-dashboard').hidden = false;
+      document.getElementById('admin-error').hidden = true;
+      renderAdminLists();
+    } else {
+      document.getElementById('admin-error').hidden = false;
+    }
+  });
+
+  document.getElementById('add-review-btn').addEventListener('click', async ()=>{
+    const title = document.getElementById('f-title').value.trim();
+    const genre = document.getElementById('f-genre').value.trim() || 'Uncategorized';
+    const rating = parseFloat(document.getElementById('f-rating').value) || 0;
+    const youtube = extractYouTubeId(document.getElementById('f-youtube').value);
+    const images = document.getElementById('f-images').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const blurb = document.getElementById('f-blurb').value.trim();
+    if(!title){ alert('Add a movie title first.'); return; }
+    reviews.unshift({ id: genId(), title, genre, rating, youtube, images, blurb, views:0, likes:0, comments:[] });
+    await saveReviews();
+    renderPublic(); renderAdminLists();
+    document.getElementById('f-title').value = '';
+    document.getElementById('f-genre').value = '';
+    document.getElementById('f-rating').value = '';
+    document.getElementById('f-youtube').value = '';
+    document.getElementById('f-images').value = '';
+    document.getElementById('f-blurb').value = '';
+  });
+
+  document.getElementById('add-trailer-btn').addEventListener('click', async ()=>{
+    const label = document.getElementById('t-label').value.trim();
+    const youtube = extractYouTubeId(document.getElementById('t-youtube').value);
+    if(!label || !youtube){ alert('Add both a label and a YouTube video ID.'); return; }
+    trailers.unshift({ label, youtube });
+    await saveTrailers();
+    renderPublic(); renderAdminLists();
+    document.getElementById('t-label').value = '';
+    document.getElementById('t-youtube').value = '';
+  });
+
+  /* ============================================================
+     DETAIL PAGE — clicking a review card opens this in-page view
+  ============================================================ */
+  function showHome(){
+    document.getElementById('main-view').hidden = false;
+    document.getElementById('detail-view').hidden = true;
+    window.scrollTo({ top:0 });
+    if(location.hash) history.pushState(null, '', location.pathname);
+  }
+
+  async function showDetail(id){
+    const r = reviews.find(x=>x.id===id);
+    if(!r) return;
+    document.getElementById('main-view').hidden = true;
+    document.getElementById('detail-view').hidden = false;
+    window.scrollTo({ top:0 });
+    history.pushState({ id }, '', '#review-' + id);
+    renderDetail(r);
+
+    const viewedKey = 'mv_viewed_' + id;
+    if(!localStorage.getItem(viewedKey)){
+      localStorage.setItem(viewedKey, '1');
+      r.views = (r.views || 0) + 1;
+      await saveReviews();
+      renderDetail(r);
+    }
+  }
+
+  function checkInitialHash(){
+    if(location.hash.startsWith('#review-')){
+      showDetail(location.hash.replace('#review-', ''));
+    }
+  }
+
+  window.addEventListener('popstate', (e)=>{
+    if(e.state && e.state.id){ showDetail(e.state.id); } else { showHome(); }
+  });
+  document.getElementById('detail-back').addEventListener('click', showHome);
+
+  function renderDetail(r){
+    const images = r.images || [];
+    const mainMedia = r.youtube
+      ? `<iframe src="https://www.youtube.com/embed/${r.youtube}" title="${r.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      : (images[0] ? `<img src="${images[0]}" alt="${r.title}">` : '');
+
+    const thumbs = images.map((src,i)=>`<img src="${src}" data-src="${src}" class="${i===0 && !r.youtube ? 'active':''}" onclick="swapMainImage(this)">`).join('');
+
+    const liked = localStorage.getItem('mv_liked_' + r.id) === '1';
+
+    const related = reviews.filter(x=>x.id!==r.id && x.genre===r.genre).slice(0,4);
+    const relatedHTML = related.length
+      ? related.map((x,i)=>reviewCardHTML(x,i)).join('')
+      : '<p class="admin-empty">No related reviews yet.</p>';
+
+    const comments = r.comments || [];
+    const commentsHTML = comments.length
+      ? comments.map(c=>`
+          <div class="comment-item">
+            <span class="c-name">${c.name}</span><span class="c-date">${c.date || ''}</span>
+            <p>${c.text}</p>
+          </div>`).join('')
+      : '<p class="admin-empty">No comments yet — be the first.</p>';
+
+    document.getElementById('detail-content').innerHTML = `
+      <div class="detail-grid">
+        <div class="detail-gallery">
+          <div class="main-image" id="detail-main-media">${mainMedia}</div>
+          ${images.length > 1 ? `<div class="detail-thumbs">${thumbs}</div>` : ''}
+        </div>
+        <div class="detail-info">
+          <p class="genre">${r.genre}</p>
+          <h1>${r.title}</h1>
+          <div class="detail-stars">${starsHTML(Number(r.rating))}</div>
+          <div class="detail-meta">
+            <span>👁 ${r.views || 0} views</span>
+            <span>💬 ${comments.length} comments</span>
+          </div>
+          <div class="detail-body"><p>${r.blurb}</p></div>
+          <button class="like-btn ${liked ? 'liked' : ''}" onclick="toggleLike('${r.id}')">
+            ♥ <span>${r.likes || 0}</span> ${liked ? 'Liked' : 'Like'}
+          </button>
+        </div>
+      </div>
+
+      <div class="related">
+        <div class="section-head"><div><p class="tag">More Like This</p><h2>Related</h2></div></div>
+        <div class="related-grid">${relatedHTML}</div>
+      </div>
+
+      <div class="comments-section">
+        <h3>Comments (${comments.length})</h3>
+        <div class="comment-form">
+          <input id="c-name" type="text" placeholder="Your name">
+          <textarea id="c-text" placeholder="Add a comment..."></textarea>
+          <button class="btn btn-primary" onclick="addComment('${r.id}')">Post Comment</button>
+        </div>
+        <div id="comments-list">${commentsHTML}</div>
+      </div>
+    `;
+  }
+
+  function swapMainImage(el){
+    document.getElementById('detail-main-media').innerHTML = `<img src="${el.dataset.src}" alt="">`;
+    document.querySelectorAll('.detail-thumbs img').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  async function toggleLike(id){
+    const r = reviews.find(x=>x.id===id);
+    if(!r) return;
+    const key = 'mv_liked_' + id;
+    if(localStorage.getItem(key) === '1'){
+      r.likes = Math.max(0, (r.likes || 0) - 1);
+      localStorage.removeItem(key);
+    } else {
+      r.likes = (r.likes || 0) + 1;
+      localStorage.setItem(key, '1');
+    }
+    await saveReviews();
+    renderDetail(r);
+  }
+
+  async function addComment(id){
+    const r = reviews.find(x=>x.id===id);
+    if(!r) return;
+    const name = document.getElementById('c-name').value.trim() || 'Anonymous';
+    const text = document.getElementById('c-text').value.trim();
+    if(!text){ alert('Write a comment first.'); return; }
+    if(!r.comments) r.comments = [];
+    r.comments.push({ name, text, date: new Date().toLocaleDateString() });
+    await saveReviews();
+    renderPublic();
+    renderDetail(r);
+  }
+
+  /* ============================================================
+     PUBLIC SUBMISSION FORM
+  ============================================================ */
+  const submitOverlay = document.getElementById('submit-overlay');
+  document.getElementById('submit-open').addEventListener('click', ()=>{
+    submitOverlay.hidden = false;
+    document.getElementById('submit-success').hidden = true;
+  });
+  document.getElementById('submit-close').addEventListener('click', ()=> submitOverlay.hidden = true);
+  submitOverlay.addEventListener('click', (e)=>{ if(e.target === submitOverlay) submitOverlay.hidden = true; });
+
+  document.getElementById('submit-review-btn').addEventListener('click', async ()=>{
+    const name = document.getElementById('s-name').value.trim();
+    const title = document.getElementById('s-title').value.trim();
+    const genre = document.getElementById('s-genre').value.trim() || 'Uncategorized';
+    const youtube = extractYouTubeId(document.getElementById('s-youtube').value);
+    const image = document.getElementById('s-image').value.trim();
+    const blurb = document.getElementById('s-blurb').value.trim();
+    if(!title || !blurb){ alert('Add at least a movie title and your review text.'); return; }
+    pending.push({ name, title, genre, youtube, image, blurb, rating:0 });
+    await savePending();
+    document.getElementById('submit-success').hidden = false;
+    ['s-name','s-title','s-genre','s-youtube','s-image','s-blurb'].forEach(id=>document.getElementById(id).value = '');
+  });
+</script>
+
+</body>
+</html>
